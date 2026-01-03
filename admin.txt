@@ -1,0 +1,16 @@
+Username : admin
+Email address : admin@company.com
+Password : Admin@1234
+
+
+- The command python manage.py makemigrations is a Django management command used to create new database migration files based on the 	changes you’ve made to your models.
+= python manage.py makemigrations
+
+-The command python manage.py migrate is the next step after makemigrations in Django’s migration workflow
+= python manage.py migrate
+
+- The command python manage.py createsuperuser is used in Django to create an admin user who can log into the Django admin panel and manage 	your application’s data.
+= python manage.py createsuperuser
+
+-The command python manage.py runserver is used in Django to start the built-in development web server so you can test your application 	locally.
+= python manage.py runserver

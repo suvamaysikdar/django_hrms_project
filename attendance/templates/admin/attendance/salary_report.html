@@ -1,0 +1,54 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+
+
+<form method="get" style="margin-bottom:20px;">
+    <label>Month:</label>
+    <select name="month">
+    {% for m_num, m_name in months %}
+        <option value="{{ m_num }}" {% if m_num == month %}selected{% endif %}>
+            {{ m_name }}
+        </option>
+    {% endfor %}
+    </select>
+
+    <label>Year:</label>
+    <select name="year">
+        {% for y in years %}
+            <option value="{{ y }}" {% if y == year %}selected{% endif %}>
+                {{ y }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit" class="button">View</button>
+</form>
+
+<h3>{{ month_name }} {{ year }}</h3>
+
+<table class="adminlist">
+    <thead>
+        <tr>
+            <th>Employee ID</th>
+            <th>Name</th>
+            <th>Present Days</th>
+            <th>Salary</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in data %}
+        <tr>
+            <td>{{ row.employee_id }}</td>
+            <td>{{ row.name }}</td>
+            <td>{{ row.present }}</td>
+            <td>{{ row.salary }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No data</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

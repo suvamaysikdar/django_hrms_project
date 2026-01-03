@@ -1,0 +1,44 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+
+<h1>Monthly Salary Report</h1>
+
+<form method="get" style="margin-bottom:20px;">
+    <label><b>Month:</b></label>
+    <select name="month">
+        {% for m_num, m_name in months %}
+            <option value="{{ m_num }}"
+                {% if m_num == month %}selected{% endif %}>
+                {{ m_name }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <label><b>Year:</b></label>
+    <input type="number" name="year" value="{{ year }}" style="width:80px;">
+
+    <button type="submit" class="button">Show</button>
+</form>
+
+<h2>{{ month_name }} {{ year }}</h2>
+
+<table class="admin-table">
+    <tr>
+        <th>Employee ID</th>
+        <th>Name</th>
+        <th>Present Days</th>
+        <th>Salary</th>
+    </tr>
+    {% for row in data %}
+    <tr>
+        <td>{{ row.employee_id }}</td>
+        <td>{{ row.name }}</td>
+        <td>{{ row.present }}</td>
+        <td>{{ row.salary }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No data</td></tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
